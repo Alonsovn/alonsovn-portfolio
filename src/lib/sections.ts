@@ -5,6 +5,7 @@ export const sectionIds = {
   projects: 'projects',
   skills: 'skills',
   organizations: 'organizations',
+  consulting: 'consulting',
   contact: 'contact',
 } as const;
 
@@ -18,5 +19,6 @@ export const navItems: readonly NavItem[] = [
   { id: sectionIds.experience, label: 'Experience' },
   { id: sectionIds.projects, label: 'Projects' },
   { id: sectionIds.skills, label: 'Skills' },
+  { id: sectionIds.consulting, label: 'Consulting' },
   { id: sectionIds.contact, label: 'Contact' },
 ];

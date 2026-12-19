@@ -1,0 +1,78 @@
+---
+import { bookingUrl, consultingServices } from '@/data/consulting';
+import { sectionIds } from '@/lib/sections';
+import { site } from '@/data/site';
+---
+
+<section id={sectionIds.consulting} class="consulting" aria-labelledby="consulting-title">
+  <h2 id="consulting-title" class="section-title reveal">Consulting &amp; Advisory</h2>
+  <p class="intro text-secondary reveal">
+    Independent, one-on-one guidance for engineers and teams making technical decisions.
+    Sessions are available in English or Spanish.
+  </p>
+  <div class="services">
+    {
+      consultingServices.map((service) => (
+        <article class="card service reveal">
+          <h3>{service.title}</h3>
+          <p class="text-secondary">{service.description}</p>
+        </article>
+      ))
+    }
+  </div>
+  <div class="booking reveal">
+    {
+      bookingUrl ? (
+        <>
+          <a class="btn btn--primary btn--lg" href={bookingUrl}>Book a consultation</a>
+          <p class="text-secondary bookingNote">Continue to Cal.com to see session details and available times in your timezone.</p>
+        </>
+      ) : (
+        <>
+          <a class="btn btn--primary btn--lg" href={`mailto:${site.email}?subject=Consulting%20inquiry`}>Request a consultation</a>
+          <p class="text-secondary bookingNote">Online scheduling is not yet available. Contact me to discuss your needs and arrange a session.</p>
+        </>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .consulting {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+  }
+  .intro {
+    max-width: 42rem;
+    margin: 1rem auto 2rem;
+    text-align: center;
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .service h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .booking {
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .bookingNote {
+    max-width: 38rem;
+    margin: 0.75rem auto 0;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 768px) {
+    .consulting {
+      padding: 4rem 1rem;
+    }
+    .services {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
