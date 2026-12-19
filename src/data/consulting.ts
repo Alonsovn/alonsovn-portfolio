@@ -13,19 +13,25 @@ export const consultingServices = [
   },
 ] as const;
 
+const BOOKING_URL_ERROR =
+  'PUBLIC_CAL_BOOKING_URL must be a public Cal.com profile or event URL, e.g. https://cal.com/your-username.';
+
 function resolveBookingUrl(value: string): string | undefined {
   if (!value) return undefined;
-  const url = new URL(value);
-  if (
-    url.origin !== 'https://cal.com' ||
-    url.username ||
-    url.password ||
-    url.pathname === '/' ||
-    url.search ||
-    url.hash
-  ) {
-    throw new Error('PUBLIC_CAL_BOOKING_URL must be a public HTTPS Cal.com profile or event URL.');
+  // Accept values pasted without a scheme, such as "cal.com/your-username".
+  const withScheme = /^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`;
+  let url: URL;
+  try {
+    url = new URL(withScheme);
+  } catch {
+    throw new Error(`${BOOKING_URL_ERROR} Received: "${value}"`);
   }
+  if (url.hostname === 'www.cal.com') url.hostname = 'cal.com';
+  if (url.origin !== 'https://cal.com' || url.username || url.password || url.pathname === '/') {
+    throw new Error(`${BOOKING_URL_ERROR} Received: "${value}"`);
+  }
+  // Query parameters (e.g. ?duration=30) are valid Cal.com options; fragments are not needed.
+  url.hash = '';
   return url.href;
 }
 

@@ -39,6 +39,6 @@ Deployed as a Cloudflare Worker at `https://alonsovndev.com` (`www` redirects to
 
 ## Consultation booking
 
-Create a Cal.com individual account, connect your calendar, configure availability, meeting location, event types and any payment or cancellation terms. Set the public build-time variable `PUBLIC_CAL_BOOKING_URL` locally or in Cloudflare build settings to your actual public Cal.com profile or event URL (for example, `https://cal.com/your-username`), then rebuild. No API key, backend or third-party script is needed. If unset, the section offers email inquiries instead. Invalid or non-Cal.com URLs fail the build. Pricing is managed in Cal.com.
+Create a Cal.com individual account, connect your calendar, configure availability, meeting location, event types and any payment or cancellation terms. Set the public build-time variable `PUBLIC_CAL_BOOKING_URL` locally or in Cloudflare build settings to your actual public Cal.com profile or event URL (for example, `https://cal.com/your-username`), then rebuild. No API key, backend or third-party script is needed. If unset, the section offers email inquiries instead. A missing `https://` or `www.` is accepted; non-Cal.com URLs fail the build with a message naming the value. Pricing is managed in Cal.com.
 
 Verify with `npm run lint && npm run build`, both with and without the variable. Check mobile and desktop navigation, both themes, keyboard access, and a signed-out test booking (including confirmation, timezone, cancellation and payment if applicable).
