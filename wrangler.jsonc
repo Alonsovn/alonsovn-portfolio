@@ -1,0 +1,9 @@
+{
+  "name": "alonsovn-portfolio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist"
+  },
+  // Required by `npx wrangler preview`, which Cloudflare Workers Builds runs for pull requests.
+  "previews": {}
+}
