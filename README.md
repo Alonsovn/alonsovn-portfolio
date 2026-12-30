@@ -16,7 +16,7 @@ Portfolio of Alonso Villanueva, Senior Software Engineer & Team Lead, and hub fo
 ```
 src/
 ├── pages/index.astro        # Single page composing all sections
-├── layouts/BaseLayout.astro # <head>: SEO meta, JSON-LD, fonts, theme bootstrap
+├── layouts/BaseLayout.astro # <head>: SEO meta, JSON-LD, theme bootstrap
 ├── components/
 │   ├── layout/              # Header, Footer, ScrollToTop
 │   ├── sections/            # Hero, About, Skills, Projects, Organizations, Timeline, Contact

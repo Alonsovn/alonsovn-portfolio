@@ -1,8 +1,4 @@
 ---
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/dm-sans/wght-italic.css';
-import '@fontsource/dm-serif-display/latin-400.css';
-import '@fontsource/dm-serif-display/latin-400-italic.css';
 import '@/styles/globals.css';
 import { site } from '@/data/site';
 
@@ -57,9 +53,7 @@ const themeBootstrap = `(function(){
   root.classList.add('js');
   try {
     var saved = localStorage.getItem('portfolio-theme');
-    var mode = saved === 'light' || saved === 'dark'
-      ? saved
-      : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var mode = saved === 'light' ? 'light' : 'dark';
     root.dataset.theme = mode;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', mode === 'dark' ? '${site.themeColor.dark}' : '${site.themeColor.light}');
@@ -71,12 +65,12 @@ const themeBootstrap = `(function(){
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content={site.themeColor.light} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content={site.themeColor.dark} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline set:html={themeBootstrap} />
