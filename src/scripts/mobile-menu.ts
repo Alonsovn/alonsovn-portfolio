@@ -17,7 +17,7 @@ if (dialog) {
     if (clickedBackdrop || clickedClose || clickedLink) dialog.close();
   });
 
-  window.matchMedia('(min-width: 769px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (event) => {
     if (event.matches) dialog.close();
   });
 }
