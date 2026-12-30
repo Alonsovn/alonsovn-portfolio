@@ -6,14 +6,6 @@ import expData from '@/data/experience.json';
 
 const experiences = expData as Experience[];
 
-const typeColors: Record<Experience['type'], string> = {
-  'open-source': '#52c41a',
-  organization: '#1677ff',
-  project: '#722ed1',
-  work: '#f5222d',
-  education: '#fa8c16',
-};
-
 const typeLabels: Record<Experience['type'], string> = {
   'open-source': 'Open Source',
   organization: 'Organization',
@@ -23,43 +15,32 @@ const typeLabels: Record<Experience['type'], string> = {
 };
 ---
 
-<section id={sectionIds.experience} class="timeline">
-  <h2 class="section-title title reveal">Experience</h2>
+<section id={sectionIds.experience} class="section">
+  <div class="section-head reveal">
+    <h2 class="section-title">Experience</h2>
+  </div>
 
   <ol class="items">
     {
       experiences.map((experience, index) => (
         <li class="item reveal" style={`--reveal-index: ${Math.min(index, 4) + 1}`}>
-          <article class="itemContent">
-            <div class="itemHeader">
-              <span class="itemDate">
-                <span class="typeIndicator" style={`background-color: ${typeColors[experience.type]}`} />
-                {experience.date}
-              </span>
-              <span class="tag tag--tinted" style={`--tag-color: ${typeColors[experience.type]}`}>
-                {typeLabels[experience.type]}
-              </span>
-            </div>
-
-            <h3 class="itemTitle">{experience.title}</h3>
-
-            <div class="itemOrg">{experience.organization}</div>
-
-            <p class="itemDesc text-secondary">{experience.description}</p>
+          <p class="date text-secondary">{experience.date}</p>
+          <article class:list={['entry', experience.type === 'work' && 'entry--work']}>
+            <p class="type">{typeLabels[experience.type]}</p>
+            <h3 class="entryTitle">{experience.title}</h3>
+            <p class="text-secondary">{experience.organization}</p>
+            <p class="entryDesc">{experience.description}</p>
 
             {experience.highlights && experience.highlights.length > 0 && (
-              <ul class="highlights">
+              <ul class="highlights text-secondary">
                 {experience.highlights.map((highlight) => (
-                  <li class="highlight text-secondary">
-                    <Icon name="caret-right" size={8} class="highlightDot" />
-                    {highlight}
-                  </li>
+                  <li>{highlight}</li>
                 ))}
               </ul>
             )}
 
             {experience.link && (
-              <a class="itemLink" href={experience.link} target="_blank" rel="noopener noreferrer">
+              <a class="entryLink" href={experience.link} target="_blank" rel="noopener noreferrer">
                 <Icon name="link" size={14} />
                 View
                 <span class="sr-only">{experience.title}</span>
@@ -73,112 +54,93 @@ const typeLabels: Record<Experience['type'], string> = {
 </section>
 
 <style>
-  .timeline {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 6rem 1.5rem;
-  }
-
-  .title {
-    margin-bottom: 3rem;
-  }
-
   .items {
     list-style: none;
   }
 
   .item {
-    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    column-gap: 16px;
   }
 
-  .itemContent {
+  .date {
+    padding-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .entry {
     position: relative;
-    padding: 1.5rem;
-    border: 1px solid var(--color-border-subtle);
-    border-radius: 12px;
-    transition: box-shadow 0.2s ease;
+    padding: 0 0 32px 24px;
+    border-left: 1px solid var(--color-border);
   }
 
-  .itemContent:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  }
-
-  .itemHeader {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .itemDate {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0.7;
-  }
-
-  .typeIndicator {
-    display: inline-block;
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
+  .entry::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: -6px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--color-primary);
     border-radius: 50%;
+    background: var(--color-bg);
   }
 
-  .itemTitle {
+  .entry--work::before {
+    background: var(--color-primary);
+  }
+
+  .type {
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: lowercase;
+  }
+
+  .entryTitle {
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.4;
   }
 
-  .itemOrg {
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    opacity: 0.8;
-  }
-
-  .itemDesc {
-    margin-bottom: 0.75rem;
-    line-height: 1.6;
+  .entryDesc {
+    margin: 6px 0;
   }
 
   .highlights {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
     list-style: none;
+    font-size: 14px;
   }
 
-  .highlight {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    font-size: 0.9rem;
+  .highlights li {
+    position: relative;
+    padding-left: 18px;
   }
 
-  .highlight :global(.highlightDot) {
-    flex-shrink: 0;
-    margin-top: 0.5rem;
-    fill: currentColor;
+  .highlights li::before {
+    content: '+';
+    content: '+' / '';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-family: var(--font-mono);
   }
 
-  .itemLink {
+  .entryLink {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 8px;
-    font-size: 14px;
-    font-weight: 600;
+    min-height: 32px;
+    font-family: var(--font-mono);
+    font-size: 13px;
   }
 
   @media (max-width: 768px) {
-    .timeline {
-      padding: 4rem 1rem;
+    .item {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 4px;
     }
   }
 </style>

@@ -5,52 +5,39 @@ import type { Organization } from '@/types';
 import orgsData from '@/data/organizations.json';
 
 const organizations = orgsData as Organization[];
+
+const linkTypes = [
+  { key: 'github', label: 'GitHub', icon: 'github' },
+  { key: 'website', label: 'Website', icon: 'link' },
+  { key: 'documentation', label: 'Docs', icon: 'link' },
+  { key: 'demo', label: 'Live demo', icon: 'link' },
+] as const;
 ---
 
-<section id={sectionIds.organizations} class="organizations">
-  <h2 class="title reveal">Organizations</h2>
+<section id={sectionIds.organizations} class="section">
+  <div class="section-head reveal">
+    <h2 class="section-title">Organizations</h2>
+  </div>
 
   <ul class="grid">
     {
       organizations.map((org, index) => (
         <li class="reveal" style={`--reveal-index: ${index + 1}`}>
-          <article class="card orgCard" style={`border-top-color: ${org.color}`}>
-            <div class="header">
-              <h3 class="orgName">{org.name}</h3>
-              <span class="tag tag--solid" style={`--tag-color: ${org.color}`}>{org.role}</span>
-            </div>
+          <article class="card orgCard">
+            <h3 class="orgName">{org.name}</h3>
+            <p class="orgRole">{org.role}</p>
             <p class="description text-secondary">{org.description}</p>
-            <a
-              class="btn btn--link btn--sm"
-              href={org.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon name="github" />
-              GitHub<span class="sr-only"> for {org.name}</span>
-            </a>
-            {org.links.website && (
-              <a
-                class="btn btn--link btn--sm"
-                href={org.links.website}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="link" />
-                Website<span class="sr-only"> for {org.name}</span>
-              </a>
-            )}
-            {org.links.demo && (
-              <a
-                class="btn btn--link btn--sm"
-                href={org.links.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="link" />
-                Live demo<span class="sr-only"> from {org.name}</span>
-              </a>
-            )}
+            <div class="links">
+              {linkTypes.map(({ key, label, icon }) =>
+                org.links[key] ? (
+                  <a class="btn btn--default btn--sm" href={org.links[key]} target="_blank" rel="noopener noreferrer">
+                    <Icon name={icon} size={15} />
+                    {label}
+                    <span class="sr-only"> for {org.name}</span>
+                  </a>
+                ) : null,
+              )}
+            </div>
           </article>
         </li>
       ))
@@ -59,66 +46,49 @@ const organizations = orgsData as Organization[];
 </section>
 
 <style>
-  .organizations {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-  }
-
-  .title {
-    margin-bottom: 1.5rem;
-    font-family: var(--font-heading);
-    font-size: 24px;
-    font-weight: 400;
-    text-align: center;
-  }
-
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
     list-style: none;
   }
 
   .grid > li {
     display: flex;
+    min-width: 0;
   }
 
   .orgCard {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+    gap: 10px;
     width: 100%;
-    padding: 1.25rem;
-    border-top: 3px solid transparent;
-  }
-
-  .header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
   }
 
   .orgName {
-    font-family: var(--font-body);
     font-size: 16px;
-    font-weight: 600;
+  }
+
+  .orgRole {
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
   }
 
   .description {
     flex: 1;
-    font-size: 0.9rem;
+    font-size: 14px;
   }
 
-  @media (max-width: 768px) {
-    .organizations {
-      padding: 2.5rem 1rem;
-    }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
+  @media (max-width: 960px) {
     .grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

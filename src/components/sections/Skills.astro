@@ -1,31 +1,25 @@
 ---
 import { sectionIds } from '@/lib/sections';
-import { skillCategoryColors, skillCategoryLabels } from '@/lib/utils';
+import { skillCategoryLabels } from '@/lib/utils';
 import type { Skill, SkillCategory } from '@/types';
 import skillsData from '@/data/skills.json';
 
 const categories = Object.keys(skillCategoryLabels) as SkillCategory[];
 
-const proficiencyColors: Record<Skill['proficiency'], string | null> = {
-  expert: '#0d9488',
-  advanced: '#059669',
-  intermediate: '#d97706',
-  beginner: null,
+const proficiencyLevels: Record<Skill['proficiency'], number> = {
+  expert: 3,
+  advanced: 2,
+  intermediate: 1,
+  beginner: 0,
 };
-
-const proficiencyWeights: Record<Skill['proficiency'], number> = {
-  expert: 600,
-  advanced: 500,
-  intermediate: 400,
-  beginner: 400,
-};
-
-const legendLevels = ['expert', 'advanced', 'intermediate'] as const;
+const meterSteps = [1, 2, 3];
 
 const skillsByCategory = categories
   .map((category) => ({
     category,
-    skills: (skillsData as Skill[]).filter((skill) => skill.category === category),
+    skills: (skillsData as Skill[])
+      .filter((skill) => skill.category === category)
+      .sort((first, second) => proficiencyLevels[second.proficiency] - proficiencyLevels[first.proficiency]),
   }))
   .filter(({ skills }) => skills.length > 0);
 
@@ -35,150 +29,99 @@ const filterOptions = [
 ];
 ---
 
-<section id={sectionIds.skills} class="skills" data-filter-group>
-  <h2 class="section-title title reveal">Skills &amp; Technologies</h2>
-
-  <div class="filterBar reveal" style="--reveal-index: 1">
-    <div class="segmented" role="group" aria-label="Filter skills by category">
-      {
-        filterOptions.map((option) => (
-          <button
-            type="button"
-            class="segmented__option"
-            aria-pressed={option.value === 'all' ? 'true' : 'false'}
-            data-filter-value={option.value}
-          >
-            {option.label}
-          </button>
-        ))
-      }
-    </div>
+<section id={sectionIds.skills} class="section" data-filter-group>
+  <div class="section-head reveal">
+    <h2 class="section-title">Skills &amp; Technologies</h2>
   </div>
 
-  <ul class="legend reveal" style="--reveal-index: 2">
+  <div class="segmented filterBar reveal" style="--reveal-index: 1" role="group" aria-label="Filter skills by category">
     {
-      legendLevels.map((level) => (
-        <li class="legendItem">
-          <span class="legendDot tag--solid" style={`--tag-color: ${proficiencyColors[level]}`} />
-          {level.charAt(0).toUpperCase() + level.slice(1)}
-        </li>
+      filterOptions.map((option) => (
+        <button
+          type="button"
+          class="segmented__option"
+          aria-pressed={option.value === 'all' ? 'true' : 'false'}
+          data-filter-value={option.value}
+        >
+          {option.label}
+        </button>
       ))
     }
-  </ul>
+  </div>
 
-  {
-    skillsByCategory.map(({ category, skills }, index) => (
-      <div
-        class="categorySection reveal"
-        style={`--reveal-index: ${index}`}
-        data-filter-item
-        data-category={category}
-      >
-        <h3 class="categoryTitle">
-          <span class="categoryDot" style={`background-color: ${skillCategoryColors[category]}`} />
-          {skillCategoryLabels[category]}
-        </h3>
-
-        <ul class="skillGrid">
-          {skills.map((skill) => {
-            const color = proficiencyColors[skill.proficiency];
-            return (
-              <li
-                class:list={['tag', 'skillTag', color && 'tag--solid']}
-                style={`font-weight: ${proficiencyWeights[skill.proficiency]}${color ? `; --tag-color: ${color}` : ''}`}
-              >
-                {skill.name}
+  <div class="grid">
+    {
+      skillsByCategory.map(({ category, skills }, index) => (
+        <div class="panel reveal" style={`--reveal-index: ${index}`} data-filter-item data-category={category}>
+          <h3 class="panel__title">{skillCategoryLabels[category]}</h3>
+          <ul class="panel__body skillList">
+            {skills.map((skill) => (
+              <li class="skill">
+                <span>{skill.name}</span>
+                <span class="level text-secondary">
+                  {skill.proficiency}
+                  <span class="meter" aria-hidden="true">
+                    {meterSteps.map((step) => (
+                      <span class:list={['step', step <= proficiencyLevels[skill.proficiency] && 'step--on']} />
+                    ))}
+                  </span>
+                </span>
               </li>
-            );
-          })}
-        </ul>
-      </div>
-    ))
-  }
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
 </section>
 
 <style>
-  .skills {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 6rem 1.5rem;
-  }
-
-  .title {
-    margin-bottom: 2rem;
-  }
-
   .filterBar {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 20px;
   }
 
-  .legend {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
-    font-size: 0.8rem;
-    list-style: none;
-    opacity: 0.7;
-  }
-
-  .legendItem {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .legendDot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-  }
-
-  .categorySection {
-    margin-bottom: 1.5rem;
-  }
-
-  .categoryTitle {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-weight: 600;
-  }
-
-  .categoryDot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-
-  .skillGrid {
+  .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .skillList {
     list-style: none;
   }
 
-  .skillTag {
-    padding: 4px 12px;
-    border-radius: 6px;
-    font-size: 0.88rem;
-    text-align: center;
+  .skill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 14px;
   }
 
-  @media (max-width: 768px) {
-    .skills {
-      padding: 4rem 1rem;
-    }
+  .level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: capitalize;
+  }
 
-    .skillGrid {
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    }
+  .meter {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .step {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-primary);
+  }
+
+  .step--on {
+    background: var(--color-primary);
   }
 </style>

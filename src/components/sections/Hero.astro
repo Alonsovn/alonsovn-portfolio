@@ -2,178 +2,145 @@
 import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/data/site';
 import { sectionIds } from '@/lib/sections';
+
+const profile = [
+  ['employer', site.employer],
+  ['location', 'Costa Rica'],
+  ['experience', '10+ years'],
+  ['stack', 'Python, Java, React, AWS'],
+  ['open_source', 'alonsovndev, EndToEndLabCR'],
+] as const;
 ---
 
 <section id={sectionIds.hero} class="hero">
-  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="layout">
+    <div>
+      <p class="prompt" aria-hidden="true">$ whoami</p>
+      <h1 class="headline">{site.fullName}</h1>
+      <p class="role">{site.jobTitle}</p>
+      <p class="positioning">Building scalable platforms, developer tools and open-source products.</p>
+      <p class="description text-secondary">
+        I build scalable backend systems, cloud platforms and developer tools with Python, Java, React and
+        AWS.
+      </p>
 
-  <div class="content">
-    <h1 class="headline">{site.fullName}</h1>
-
-    <p class="role">{site.jobTitle}</p>
-
-    <p class="positioning">Building scalable platforms, developer tools and open-source products.</p>
-
-    <p class="description text-secondary">
-      I build scalable backend systems, cloud platforms and developer tools with Python, Java, React and
-      AWS.
-    </p>
-
-    <div class="actions">
-      <a class="btn btn--primary btn--lg" href={`#${sectionIds.projects}`}>Explore my work</a>
-      <a class="btn btn--default btn--lg secondaryAction" href={`#${sectionIds.contact}`}>Contact me</a>
-      <a class="btn btn--default btn--lg secondaryAction" href={`#${sectionIds.consulting}`}>Consulting</a>
-      <a class="resumeLink" href="/resume.pdf" download>
-        <Icon name="arrow-down" size={16} />
-        Resume
-      </a>
+      <div class="actions">
+        <a class="btn btn--primary" href={`#${sectionIds.projects}`}>Explore my work</a>
+        <a class="btn btn--default" href={`#${sectionIds.contact}`}>Contact me</a>
+        <a class="btn btn--default" href={`#${sectionIds.consulting}`}>Consulting</a>
+        <a class="btn btn--default" href="/resume.pdf" download>
+          <Icon name="arrow-down" size={16} />
+          Resume
+        </a>
+      </div>
     </div>
-  </div>
 
-  <a class="scrollIndicator" href={`#${sectionIds.about}`} aria-label="Scroll to About section">
-    <Icon name="arrow-down" size={20} />
-  </a>
+    <div class="panel">
+      <p class="panel__title">profile.yml</p>
+      <dl class="panel__body profile">
+        {
+          profile.map(([key, value]) => (
+            <div>
+              <dt>{key}:</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <a class="scrollIndicator" href={`#${sectionIds.about}`} aria-label="Scroll to About section">
+      <Icon name="arrow-down" size={20} />
+    </a>
+  </div>
 </section>
 
 <style>
   .hero {
-    --glow-strength: 7%;
-    --grain-opacity: 0.035;
-    position: relative;
-    display: flex;
+    --grid-line: color-mix(in srgb, var(--color-border) 40%, transparent);
+    border-bottom: 1px solid var(--color-border);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 40px;
     align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 64px);
-    min-height: calc(100svh - 64px);
-    /* Larger bottom padding lifts the content to ~43% of the hero height */
-    padding: clamp(2rem, 5vh, 3rem) 1.5rem clamp(5rem, 16vh, 8rem);
-    overflow: hidden;
-    background: linear-gradient(180deg, var(--hero-bg-from) 0%, var(--hero-bg-to) 100%);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 88px 40px;
   }
 
-  :global(html[data-theme='dark']) .hero {
-    --glow-strength: 10%;
-    --grain-opacity: 0.05;
-  }
-
-  .atmosphere {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(
-        ellipse 55% 45% at 50% 42%,
-        color-mix(in srgb, var(--color-primary) var(--glow-strength), transparent) 0%,
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse at 85% 0%,
-        color-mix(in srgb, var(--color-primary) calc(var(--glow-strength) * 0.6), transparent) 0%,
-        transparent 60%
-      );
-    pointer-events: none;
-  }
-
-  .atmosphere::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: var(--grain-opacity);
-  }
-
-  .content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 700px;
-    text-align: center;
+  .prompt {
+    margin-bottom: 12px;
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 13px;
   }
 
   .headline {
-    margin-bottom: 0.75rem;
-    font-family: var(--font-heading);
-    font-size: clamp(2.75rem, 1.8rem + 4.2vw, 4.75rem);
-    font-weight: 400;
-    line-height: 1.05;
-    color: var(--color-primary);
-    text-wrap: balance;
+    font-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   .role {
-    margin-bottom: 1.5rem;
-    font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
+    margin: 16px 0 12px;
+    color: var(--color-primary);
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
     font-weight: 600;
     line-height: 1.3;
-    text-wrap: balance;
   }
 
   .positioning {
-    margin-bottom: 0.75rem;
-    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    font-size: 1.125rem;
     line-height: 1.5;
-    text-wrap: balance;
   }
 
   .description {
-    max-width: 34em;
-    margin: 0 auto 2.5rem;
-    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.0625rem);
-    line-height: 1.65;
+    max-width: 56ch;
+    margin: 6px 0 28px;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem 1rem;
-  }
-
-  .secondaryAction {
-    background: transparent;
-  }
-
-  .resumeLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0.5rem 0.75rem;
-    font-weight: 600;
-    transition: color 0.2s ease;
-  }
-
-  .resumeLink :global(svg) {
-    transition: transform 0.2s ease;
-  }
-
-  .resumeLink:hover :global(svg) {
-    transform: translateY(2px);
+    gap: 10px;
   }
 
   .scrollIndicator {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--color-text);
-    opacity: 0.45;
-    transition: opacity 0.2s ease;
+    justify-self: start;
+    margin-top: -12px;
+    color: var(--color-text-secondary);
   }
 
-  .scrollIndicator:hover {
-    color: var(--color-text);
-    opacity: 0.8;
+  .profile {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 2;
   }
 
-  @media (max-width: 480px) {
-    .actions {
-      flex-direction: column;
-      width: min(100%, 20rem);
-      margin-inline: auto;
+  .profile div {
+    display: flex;
+    gap: 1ch;
+  }
+
+  .profile dt {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 40px 16px;
     }
 
-    .actions .btn {
-      width: 100%;
+    .actions {
+      flex-direction: column;
     }
   }
 </style>

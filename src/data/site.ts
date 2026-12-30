@@ -36,5 +36,5 @@ export const site = {
   ossProfile: 'https://github.com/alonsovndev',
   countryCode: 'CR',
   alumniOf: 'Universidad Nacional',
-  themeColor: { light: '#fafaf9', dark: '#0c0a09' },
+  themeColor: { light: '#f3f8f4', dark: '#07110b' },
 } as const;
